@@ -2,15 +2,17 @@
 
 > Unified index of all projects. Priyanshu Doshi — AI/ML Engineer · Open-Source Maintainer · Nirma University (2028).
 > [LinkedIn](https://www.linkedin.com/in/priyanshu-doshi-21a54230a/) · [GitHub](https://github.com/Priyanshu-byte-coder) · [Portfolio](https://priyanshudoshi.netlify.app/)
-> Last updated: 17 July 2026.
+> Last updated: 27 November 2026 (stats verified against the live GitHub API that day).
 
 ---
 
 ## Table of Contents
 
 - [Open Source & Developer Tools](#open-source--developer-tools)
+- [Internship Work — Valura.ai](#internship-work--valuraai-2026--present)
 - [Internship Work — Velino AI](#internship-work--velino-ai-2026)
 - [Hackathon Projects](#hackathon-projects)
+- [Research](#research)
 - [Full-Stack Applications](#full-stack-applications)
 - [AI / ML Projects](#ai--ml-projects)
 - [Embedded & Hardware AI](#embedded--hardware-ai)
@@ -23,7 +25,7 @@
 ## Open Source & Developer Tools
 
 ### contextrot ⭐ Flagship
-**[github.com/Priyanshu-byte-coder/contextrot](https://github.com/Priyanshu-byte-coder/contextrot)** | Creator & Maintainer | **10,000+ PyPI downloads**
+**[github.com/Priyanshu-byte-coder/contextrot](https://github.com/Priyanshu-byte-coder/contextrot)** | Creator & Maintainer | **22,700+ PyPI downloads · 150+ ★**
 
 Find out where your coding agent starts degrading — measured on your own sessions, not a synthetic benchmark. Agent CLIs (Claude Code etc.) log every session to local JSONL transcripts carrying token accounting and behavioral evidence; contextrot reads them and answers: *at what context fill does my agent start failing, what's causing it, and what is it costing me?*
 
@@ -38,13 +40,13 @@ Find out where your coding agent starts degrading — measured on your own sessi
 ---
 
 ### devtrack ⭐ Flagship
-**[github.com/Priyanshu-byte-coder/devtrack](https://github.com/Priyanshu-byte-coder/devtrack)** | Founder & Maintainer | **190+ ★ · 430+ forks · 1,000+ merged PRs · 100+ contributors**
+**[github.com/Priyanshu-byte-coder/devtrack](https://github.com/Priyanshu-byte-coder/devtrack)** | Founder & Maintainer | **320+ ★ · 450+ forks · 1,200+ merged PRs · 290+ contributors**
 
 Self-hostable developer productivity dashboard. Consolidates GitHub activity into one clean interface — no enterprise pricing, no vendor lock-in.
 
 **Features:** GitHub OAuth (NextAuth.js), contribution heatmap, PR analytics (avg review time, merge rate, open/closed ratio), weekly coding goal tracker. No separate backend — Next.js Route Handlers + Supabase, Vercel-deployable for free.
 
-**Maintainership:** grew it into a community open-source project — reviewed and merged 1,000+ pull requests, wrote contributor docs (CONTRIBUTING, ARCHITECTURE, SECURITY, CODE_OF_CONDUCT), triaged hundreds of issues while keeping CI green with dozens of first-time contributors shipping in parallel. Playwright e2e + visual regression suites, Sentry (client/edge/server), codecov, Docker + Render/Vercel deploy paths.
+**Maintainership:** grew it into a community open-source project — reviewed and merged 1,190+ pull requests, wrote contributor docs (CONTRIBUTING, ARCHITECTURE, SECURITY, CODE_OF_CONDUCT), triaged hundreds of issues while keeping CI green with dozens of first-time contributors shipping in parallel. Playwright e2e + visual regression suites, Sentry (client/edge/server), codecov, Docker + Render/Vercel deploy paths.
 
 **Stack:** Next.js 14 (App Router) · TypeScript · NextAuth.js · Supabase (PostgreSQL) · Recharts · GitHub REST API · Playwright · Sentry · Docker
 
@@ -59,10 +61,34 @@ Chrome extension that captures "keep vs temporary" download intent at download t
 
 ---
 
-### PyTorch Contributions
-**pytorch/pytorch** | Contributor
+### Linus Torvalds — GuitarPedal
+**[torvalds/GuitarPedal #28](https://github.com/torvalds/GuitarPedal/pull/28)** | Merged by Linus Torvalds (28 Jul 2026)
 
-Pull requests merged into PyTorch core (landed on main via pytorchmergebot) — torch.amp API surface, docs modernization (rST→MyST), and code-quality fixes. Additional PRs open in review across `nn` validation, autograd forward-mode, distributions (Kumaraswamy mode), optim (LRScheduler closed-form), and DTensor test infrastructure (MultiThreadedTestCase migrations).
+Patch merged by Linus Torvalds, creator of Linux and Git: *"Looks sane, merged."* Fixed a race condition in real-time C firmware: the audio core retired the pot sequence number even when it skipped `->init()` for a bypassed effect, so coefficients were never recomputed on re-enable — parameter updates were dropped instead of deferred.
+
+### PyTorch Contributions
+**pytorch/pytorch** | Contributor · 4 merged into core
+
+Four pull requests landed in PyTorch core via pytorchmergebot — #183274 `[amp] Add __all__ to torch.amp`, #183279 Docathon rST→MyST, #183273 B018 useless-expression fixes, #185117 `nn: add missing memory_format overload to Module.to()`. Additional PRs open in review across `nn` validation, autograd forward-mode, distributions (Kumaraswamy mode), optim (LRScheduler closed-form), and DTensor test infrastructure (MultiThreadedTestCase migrations).
+
+### CNCF Contributions
+**Jaeger · OpenTelemetry · Kubeflow** | Contributor · 5 merged
+
+- jaegertracing/jaeger #9275 — order `get_span_names` entries with the same name by span kind (MCP tools).
+- jaegertracing/jaeger-ui #4358 — drop `_get` from SpanTreeOffset hover handlers.
+- open-telemetry/opentelemetry-go-compile-instrumentation #1027 — record penalties on OpenAI completion requests.
+- kubeflow/mcp-server #486 — return tool parameters from `find_tools` in semantic mode.
+- kubeflow/mcp-server #557 — tell agents how to reach tools in progressive and semantic mode.
+
+### VS Code Contribution
+**microsoft/vscode #316396** | Contributor (Nov 2026)
+
+Terminal: clip tab description text when the panel is in text mode.
+
+### PyTorch Lightning Contribution
+**Lightning-AI/pytorch-lightning #21717** | Contributor (merged 27 Nov 2026)
+
+Fixed `ModelPruning` iterative reuse raising a RuntimeError on non-leaf tensors.
 
 ### TensorFlow Contribution
 **tensorflow/tensorflow** | Contributor
@@ -76,9 +102,21 @@ Pull request merged into Keras — added input validation to `LayerNormalization
 
 ---
 
+## Internship Work — Valura.ai (2026 – Present)
+
+SDE Intern, Platform & AI Infrastructure — Office of the CTO (remote, Aug 2026 – Present). Internal engineering tooling for a regulated fintech operating in the UAE and India.
+
+- **Code-quality system** scoring 26 services (1.56M lines).
+- **AI agents that test and fix pull requests.**
+- **LLM gateway** serving 28 models — 0 failures at 100 concurrent requests.
+- **Merge gate and release pipeline** — owned end to end; fixed security exposures.
+- **Scale:** 118 PRs authored, 102 merged; involved in 1,086 PRs across the org.
+
+---
+
 ## Internship Work — Velino AI (2026)
 
-AI/ML Engineering Intern (remote, Jun 2026 – Aug 2026). Five projects across voice AI agents and web products.
+AI/ML Engineer Intern (remote, Jun 2026 – Aug 2026). Shipped 5 products: a self-hosted voice pipeline (Silero VAD, faster-whisper, Groq, TTS) on a FastAPI streaming-WebSocket server, two Gemini Live + Pipecat agents, and brand monitoring with 5 OAuth 2.0 integrations.
 
 ### OmniVoice Voice Bot *(self-hosted, WIP polish)*
 Self-hosted voice conversation pipeline using open-source models — no per-minute API cost for STT and TTS.
@@ -111,7 +149,84 @@ Speech-to-speech FMCG/retail order-taking agent: Gemini Flash Live + Pipecat pip
 
 ## Hackathon Projects
 
-### Hackamine — LUMIN.AI 🏆 Winner
+### Veritas — Grounded Product Intelligence 🏆 Winner
+**[github.com/Priyanshu-byte-coder/veritas-product-intelligence](https://github.com/Priyanshu-byte-coder/veritas-product-intelligence)** | UNIHACK 2026 by Unilog | **Winner** | [Live demo](https://p01--veritas--cpsw6n4zwxkk.code.run)
+
+AI-powered product intelligence for industrial commerce. A distributor gets a forty-character supplier description and must publish Unilog's 252-column product record. Core rule: **a value may only be published if it quotes text that can be found again in the document it claims to come from.** The extractor returns the exact supporting quote; the pipeline searches the cited document for it — found → publish with citation + provenance, not found → delete and count.
+
+**Document acquisition:** from a part number + brand, resolves the manufacturer's own domain and fetches the datasheet through three tiers (registered document index → robots.txt/sitemap.xml → same-domain search → PDF). Unknown brands are reported, not guessed.
+
+**Second evidence check:** real quotes can still back invented values ("Poles: 1 pole" → phase = 1). A model-extracted quote must now contain both the value and an attribute identifier — fabrications dropped from **12 to 1** on the same 250 SKUs; every failure became a regression test.
+
+**Results:** generation layer reproduces Unilog's worked rows character for character (100% field accuracy, 100% character-limit compliance); whole pipeline from six input columns: 87.5% field accuracy; full 1,000-row sheet → 252 columns offline in 1.2s; brands resolved for 64.7% of rows where 554 state none.
+
+**Stack:** Python · LLM extraction · FastAPI · Docker · PDF parsing · sitemap crawling
+
+---
+
+### HelioOps — Space-Weather Advisories 🌍 International Finalist
+**[github.com/Priyanshu-byte-coder/HelioOps](https://github.com/Priyanshu-byte-coder/HelioOps)** (team repo: trh-ds/HelioOps) | FARAWAY hackathon by ZUUP 2026 | **International Finalist — Top 100 of 11,000+ registrations, 12+ countries** | [Live](https://helioops.dpdns.org) · [Video](https://youtu.be/M9oVznMIBEE)
+
+Turns a solar storm into cited, machine-verified instructions for aviation, power-grid, maritime and telecom operators. Watches CCOR-1 / SOHO LASCO coronagraph imagery for a coronal mass ejection, predicts the GPS error and HF radio blackout it will cause, writes each industry's action list from regulation documents, and verifies every value before it ships.
+
+**Five layers:** (1) deterministic CV detection — running-difference + annular mask + 8-step threshold detector, fused with NASA DONKI, GOES XRS, DSCOVR L1 and NOAA alerts into a StormEvent (0 random numbers in detection); (2) 6 LightGBM quantile models (Optuna, 15 trials per quantile, 470 KB) predicting GPS L1 error and HF blackout with calibrated intervals; (3) RAG advisories over a 918-chunk regulation corpus (ICAO, maritime, telecom, grid, NOAA impact matrix) with ChromaDB + bge-small-en-v1.5; Groq gpt-oss-120b writer + gpt-oss-20b auditor; (4) a deterministic verifier that refuses unsafe values; (5) severity per industry from a fixed NOAA-scale matrix — no LLM.
+
+**Numbers (captured Oct 2024 storm):** 29-hour warning window; full pipeline 8s, 51 streamed events; 4/4 advisories verified; 91% fused detection confidence; GPS L1 error 12.8 m (95% PI 7.4–14.1 m, 95.9% coverage); HF blackout 90% (94.2% coverage); 6/6 provenance steps on all chains; 1/1 unsafe value caught; 284 backend tests.
+
+**Stack:** Python 3.12 · FastAPI · OpenCV · Astropy · SunPy · LightGBM · Optuna · ChromaDB · sentence-transformers · Groq gpt-oss · React 18 · three.js · Hugging Face Spaces · Vercel · Terraform
+
+---
+
+### Airlock — Sandboxed Accounts-Payable Agent
+**[github.com/Viranshul-P/vultr-agent-rush](https://github.com/Viranshul-P/vultr-agent-rush)** | Vultr: Agent Rush Hackathon (lablab.ai), Nov 2026 | Team Beyonders (Viranshul · Kuldeep · Priyanshu Doshi) | [Demo video](https://youtu.be/fOS1BW82LaI)
+
+AP agent that opens every invoice inside a disposable Vultr gVisor sandbox — a malicious invoice can fool the AI, but can't reach money, secrets or servers. Pipeline: hidden/white-text scan → model *writes Python* that runs in the sandbox to extract typed `InvoiceFields` (3 retries on error) → validation (totals, IBAN/ABA checksums, 3-way PO match, duplicates, lookalike sender domains) → sandboxed Playwright browser opens pay-links behind an egress proxy, judged by a vision model + rules → **deterministic policy engine (no LLM)** decides CLEAR / HOLD / BLOCK / QUARANTINE → human approval before anything posts to the ERP. Signed evidence receipts and Red Team drills.
+
+**Live eval (40 invoices, real Vultr models + gVisor):** 100% outcome accuracy (40/40), 22/22 attacks caught (injection 6/6, phishing 4/4, duplicate 6/6, bank change 6/6), 0% false positives, 11/11 security drills, p50 20s / p95 36s per invoice, $0.0094 LLM cost per invoice.
+
+**Stack:** Python · Vultr Serverless Inference · gVisor sandboxes · Playwright · vision LLM · deterministic policy engine
+
+---
+
+### Thirst — Water-Aware GPU Job Scheduler
+**[github.com/Neal006/Thirst](https://github.com/Neal006/Thirst)** | Team project, Oct 2026 | [Live](https://main.dzxkrtlc7xqfx.amplifyapp.com) · `pip install thirst`
+
+GPU training uses electricity, and electricity uses water twice — at the power plant and in cooling — in India's most water-stressed cities. Thirst plans a job's start hour, pauses and GPU power cap to use the least water and CO₂ while still meeting the deadline (plain maths, no AI guessing); `thirst run` waits for the right hour, caps GPU power, runs and resumes the script, and always restores the power limit (even on Ctrl-C); then issues a signed receipt — energy **measured** from the GPU, water and CO₂ **modelled**, compared with starting right away. Receipts roll up into a public lab leaderboard.
+
+**Contributions:** live AWS stack with GitHub CD via OIDC + PyPI Trusted Publishing (thirst 0.3.1 / 0.3.2), green CI, Playwright e2e suite + accessibility fixes, data-driven web home page, CLI review fixes (receipts saved before posting, SIGHUP/SIGCONT handling, https-only API), 31 more sourced lab GPU profiles incl. RTX 3050 Laptop, full docs/spec.
+
+**Stack:** Python CLI · NVML power capping · AWS (Amplify) · GitHub Actions OIDC · PyPI · React · Playwright
+
+---
+
+### baaki — Settlement Reconciliation & Audit
+**[github.com/Priyanshu-byte-coder/baaki](https://github.com/Priyanshu-byte-coder/baaki)** | Razorpay AI Buildathon 2026 · Track 04 (AI Finance Controller)
+
+Reconciles a merchant's four sources of payment truth — order ledger, gateway payment report, settlement recon report, bank statement — finds money that does not add up, decides which is worth chasing, files claims, and checks the following month whether the money actually came back. Ends on **₹ recovered**, not ₹ found. Hard-mode eval (12,158 records, 7 held-out seeds): 100% recall, 96.9–100% precision offline in 0.01s; 100% precision with the LLM tail stage (~10s). Simulated 3-month run: ₹16.08L claimed, ₹7.72L recovered (48.1% recovery on pursued claims), 0 false recoveries.
+
+**Stack:** Python · reconciliation engine · LLM tail stage
+
+---
+
+### Prahari — Cross-Camera Vehicle Tracking
+**[github.com/Priyanshu-byte-coder/prahari](https://github.com/Priyanshu-byte-coder/prahari)** | SENTINEL 2026 — Gujarat Home Department / SCRB CCTV integration hackathon (Gujarat Police Innovation Challenge)
+
+Leaves every department's existing CCTV/VMS in place and adds one thing on top: a ~200-byte **sighting** per vehicle per camera. Video never leaves its owner; sightings are correlated, searched and audited. RTSP/HLS/ONVIF ingest → YOLOv8s + ByteTrack → 4-reader plate OCR vote (PaddleOCR, EasyOCR, fast-plate-ocr, Tesseract) with Indian-plate grammar, YOLOv9-t plate detector, multi-frame super-resolution → Redis Streams → TimescaleDB → watchlist matcher → WebSocket alerts → cross-camera route reconstruction with OSRM snapping.
+
+**Stack:** Python · YOLOv8/YOLOv9 · ByteTrack · PaddleOCR/EasyOCR · Redis Streams · TimescaleDB · WebSockets
+
+---
+
+### Vouch — Research-Integrity Screener
+**[github.com/Priyanshu-byte-coder/vouch](https://github.com/Priyanshu-byte-coder/vouch)** | Threws Odyssey 2026 · Team Beyonders | [Live](https://vouch-theta-one.vercel.app)
+
+Checks every reference in a paper: does it exist (cascade over Crossref, OpenAlex, arXiv, DataCite, Open Library, Semantic Scholar), are its details right, was it retracted (73,718 Retraction Watch notices), does it support the claim (open LLM must quote verified evidence or abstain), plus 86 tortured-phrase paper-mill fingerprints. Inputs: arXiv ID, PDF (GROBID) or pasted list. ~0.03¢ LLM cost per reference.
+
+**Stack:** Python · Node · GROBID · open scholarly APIs · LLM claim verification · Vercel
+
+---
+
+### Hackamine — LUMIN.AI 🏆 Winner (Aubergine Track)
 **`/Hackamine`** | HACKaMINeD 2026 | **Winner, Aubergine Track · Top 5 of 400+ teams (2300+ participants)** | GenAI Developer
 
 Full-stack, production-grade solar plant inverter risk monitoring platform across **four independently deployable microservices**.
@@ -162,6 +277,19 @@ Water-ice detection on the lunar surface from orbital remote-sensing data. Water
 Concept and system design proposal for an AI-driven pharmaceutical drug inventory tracking system targeting supply chain visibility across India. PowerPoint presentation, idea documentation, system architecture notes.
 
 **Stage:** Concept / Documentation
+
+---
+
+## Research
+
+### dti-india — Digital Task Intensity of Indian Occupations
+**[github.com/Priyanshu-byte-coder/dti-india](https://github.com/Priyanshu-byte-coder/dti-india)** | Nirma University research (in progress, Oct 2026)
+
+Code for *Measuring the Digital Task Intensity of Indian Occupations Using Large Language Models: Evidence on Wage Premiums and Labour Market Inequality from PLFS*. An LLM scores every NCO-2015 occupation description (3,450 occupations) on five digital dimensions with a fixed 0–4 rubric; scores are checked for run stability, cross-model agreement, against human coders and against O\*NET, combined into a Digital Task Intensity (DTI) index, and merged onto PLFS workers (all 7 rounds) for wage analysis.
+
+**Pipeline:** corpus build → rubric → GPU scoring with vLLM / llama.cpp (Qwen 14B and Llama 8B GGUF on the PARAM Shavak supercomputer, full corpus, 0 failed calls) → consensus + aggregation to NCO 4/3-digit → reliability → keyword baseline → O\*NET same-prompt scoring + ISCO-08 crosswalk (India–US gap) → PLFS harmonisation → wage models (FE ladder, Oster bounds, wild bootstrap, Heckman, RIF/quantile, Oaxaca, DoubleML BLP/GATE).
+
+**Stack:** Python · vLLM · llama.cpp · Qwen 14B · Llama 8B · pandas · econometrics (DoubleML, Oaxaca, Heckman) · HPC (PARAM Shavak)
 
 ---
 
@@ -228,7 +356,7 @@ Interactive multi-page educational web experience about Jupiter's moon Europa. A
 ## AI / ML Projects
 
 ### IDEA_LAB_MODULINO — SENTINEL (Wellbeing AI / MAYA)
-**`/IDEA_LAB_MODULINO/wellbeing_ai`** | [github.com/Priyanshu-byte-coder/SENTINEL](https://github.com/Priyanshu-byte-coder/SENTINEL) | 17★
+**`/IDEA_LAB_MODULINO/wellbeing_ai`** | [github.com/Priyanshu-byte-coder/SENTINEL](https://github.com/Priyanshu-byte-coder/SENTINEL) | 19★
 
 Privacy-first, fully offline AI mental wellbeing companion for Raspberry Pi 5. Runs 100% locally — zero data leaves the device, no cloud APIs, no telemetry.
 
@@ -250,7 +378,7 @@ Privacy-first, fully offline AI mental wellbeing companion for Raspberry Pi 5. R
 ---
 
 ### TEAM_CONSOLE5.0_MITSUBISHI — Spectra Scan (CON-SOL-E Vision Pro) 🏆 National Rank #4
-**`/TEAM_CONSOLE5.0_MITSUBISHI/MECup`** | Mitsubishi Electric Cup, 6th Edition (2026)
+**`/TEAM_CONSOLE5.0_MITSUBISHI/MECup`** | [github.com/Priyanshu-byte-coder/MECup](https://github.com/Priyanshu-byte-coder/MECup) | Mitsubishi Electric Cup, 6th Edition (2026)
 
 **Automated Paint Defect Detection System** — Real-world industrial QC platform for automated visual inspection of painted automotive door panels on a 2m × 2m × 2m CNC gantry system. Full-stack Electron desktop application. 100% local — no internet, no cloud.
 
@@ -381,11 +509,13 @@ Algorithmic trading infrastructure and strategy repository for the IMC Prosperit
 
 | Category | Projects |
 |---|---|
-| Open Source | **contextrot (10K+ downloads)**, **devtrack (190+★, 1000+ merged PRs)**, KeepTrack, PyTorch + TensorFlow + Keras contributions |
+| Open Source | **contextrot (22K+ downloads)**, **devtrack (320+★, 1,200+ merged PRs)**, KeepTrack; merged upstream: torvalds/GuitarPedal (by Linus), PyTorch ×4, CNCF ×5, TensorFlow, Keras, VS Code, PyTorch Lightning |
+| Internship (Valura.ai) | Code-quality system (26 services), PR test/fix agents, LLM gateway (28 models), merge gate + release pipeline |
 | Internship (Velino AI) | OmniVoice Voice Bot, Salesnix site+dashboard, Reputation Shield (Sociafy), Gauri voice agent, Flash/Priya voice agent |
-| Hackathon | LUMIN.AI (Winner, HackAMined), SOLV.ai (lakshya-ldce), Lunar Ice Detection (ISRO BAH), SIH |
+| Hackathon | Veritas (Winner, UNIHACK 2026), LUMIN.AI (Winner, HackAMined), HelioOps (International Finalist, FARAWAY), Airlock (Vultr Agent Rush), Thirst, baaki (Razorpay Buildathon), Prahari (Gujarat Police SENTINEL), Vouch (Threws Odyssey), SOLV.ai (lakshya-ldce), Lunar Ice Detection (ISRO BAH), SIH |
+| Research | dti-india (LLM-scored digital task intensity, PLFS wage analysis — in progress) |
 | Full-Stack Apps | bloom, MZHUB_FULL, au_ingenium, europa_2 |
-| AI / ML | SENTINEL (17★), Spectra Scan (Rank #4, MECup), GDG solution, TokenScope, Movie Recommender |
+| AI / ML | SENTINEL (19★), Spectra Scan (Rank #4, MECup), GDG solution, TokenScope, Movie Recommender |
 | Freelance | MZHub, PropSpace, Foodie Fountain |
 | Competitive | IMC Prosperity 5 |
 
