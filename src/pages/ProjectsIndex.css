@@ -1,0 +1,39 @@
+.ix { padding: 120px var(--gutter) 60px; min-height: 100vh; background: var(--bg); }
+.ix-head { margin-bottom: clamp(40px, 6vw, 80px); }
+.ix-kicker { color: var(--accent); }
+.ix-title {
+  margin-top: 12px;
+  font-weight: 900; font-variation-settings: 'wdth' 62; text-transform: uppercase;
+  font-size: clamp(64px, 12vw, 200px); line-height: 0.84; letter-spacing: -0.03em;
+}
+.ix-title em { font-family: var(--f-serif); font-style: italic; font-weight: 400; text-transform: none; color: var(--accent); }
+.ix-sub { margin-top: 20px; color: var(--fg-dim); max-width: 46ch; }
+
+.ix-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: clamp(18px, 2vw, 30px); }
+.ix-frame {
+  display: flex; flex-direction: column;
+  background: #fbf8f2; color: #121821; padding: 10px 10px 16px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 18px 36px -20px rgba(18, 24, 33, 0.4);
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out), transform 0.9s var(--ease-out), box-shadow 0.5s;
+  transition-delay: calc(var(--i) * 0.035s);
+}
+html[data-room='dark'] .ix-frame { background: #e9e3d8; }
+.ix.in .ix-frame { opacity: 1; transform: none; }
+.ix-frame:hover { transform: translateY(-5px) rotate(-0.5deg); box-shadow: 0 30px 60px -22px rgba(18, 24, 33, 0.5); transition-delay: 0s; }
+.ix-img { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #e3dccf; }
+.ix-img img, .ix-img canvas {
+  width: 100%; height: 100%; object-fit: cover; object-position: top center;
+  transition: transform 1.1s var(--ease-out);
+}
+.ix-frame:hover .ix-img img, .ix-frame:hover .ix-img canvas { transform: scale(1.04); }
+.ix-num { position: absolute; left: 10px; top: 10px; padding: 4px 7px; background: rgba(251, 248, 242, 0.9); color: #121821; font-size: 11px; }
+.ix-cap { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 4px 0; align-items: baseline; }
+.ix-name { font-weight: 800; font-variation-settings: 'wdth' 72; text-transform: uppercase; font-size: 26px; line-height: 0.95; }
+.ix-cap .mono { font-size: 11px; color: rgba(18, 24, 33, 0.5); }
+.ix-cat { grid-column: 1 / -1; font-size: 14px; color: rgba(18, 24, 33, 0.68); }
+.ix-badge { grid-column: 1 / -1; margin-top: 4px; font-size: 24px; color: #1d4e9e; }
+
+.ix-foot { margin-top: 50px; display: flex; justify-content: flex-end; }
+.ix-foot a { color: var(--accent); }
+.ix-num { z-index: 1; }

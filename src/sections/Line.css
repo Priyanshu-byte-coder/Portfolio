@@ -1,0 +1,54 @@
+.line { background: var(--bg); }
+.line-rows { display: grid; gap: clamp(40px, 5vw, 70px); }
+
+.line-row { margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); }
+.line-track {
+  position: relative;
+  display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 40px); align-items: start;
+  padding-top: 14px;
+}
+.wire { position: absolute; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); top: 0; width: calc(100% + 2 * var(--gutter)); height: 80px; overflow: visible; pointer-events: none; }
+.wire path { fill: none; stroke: var(--fg-faint); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+
+.print {
+  --swing: 0deg;
+  position: relative; display: block;
+  transform: rotate(var(--swing)); transform-origin: 50% 0;
+  will-change: transform;
+}
+.print .peg { top: -18px; }
+.print-paper {
+  position: relative; display: block;
+  background: #fbf8f2; color: #121821;
+  padding: 10px 10px 16px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 22px 40px -18px rgba(18, 24, 33, 0.42);
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+html[data-room='dark'] .print-paper { background: #e9e3d8; }
+.print:hover .print-paper { transform: translateY(-5px); box-shadow: 0 34px 60px -20px rgba(18, 24, 33, 0.55); }
+.print-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #e3dccf; }
+.print-img { position: relative; }
+.print-img img, .print-img canvas {
+  width: 100%; height: 100%; object-fit: cover; object-position: top center;
+  transition: transform 1.1s var(--ease-out);
+}
+.print:hover .print-img img, .print:hover .print-img canvas { transform: scale(1.04); }
+.print-cap { display: grid; gap: 3px; padding: 12px 4px 0; }
+.print-cap .mono { font-size: 11px; color: rgba(18, 24, 33, 0.5); }
+.print-title {
+  font-weight: 800; font-variation-settings: 'wdth' 72; text-transform: uppercase;
+  font-size: clamp(22px, 1.9vw, 28px); line-height: 1; letter-spacing: -0.01em;
+}
+.print-sub { font-size: 13.5px; line-height: 1.35; color: rgba(18, 24, 33, 0.7); }
+.print-note {
+  display: block; margin: 8px 4px 0; transform: rotate(-2deg); transform-origin: left;
+  font-size: 24px; color: #1d4e9e; pointer-events: none;
+}
+
+/* phones: one swipeable line */
+.line-row.scrolls { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 20px; }
+.line-row.scrolls::-webkit-scrollbar { display: none; }
+.line-row.scrolls .line-track { display: flex; width: max-content; gap: 22px; padding-right: var(--gutter); }
+.line-row.scrolls .print { width: 74vw; scroll-snap-align: center; }
+.line-row.scrolls .wire { left: 0; width: 100%; }

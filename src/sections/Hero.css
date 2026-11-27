@@ -1,0 +1,142 @@
+.hero {
+  position: relative; min-height: 100svh;
+  display: flex; flex-direction: column;
+  padding: var(--wire-y) var(--gutter) 0;
+  overflow: hidden;
+}
+.hero-ink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero-wire {
+  position: absolute; left: 0; top: var(--wire-y); width: 100%; height: 100px; z-index: 1;
+  overflow: visible; pointer-events: none;
+}
+.hero-wire path { fill: none; stroke: var(--fg-faint); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+
+.hero-grid {
+  position: relative; z-index: 2; flex: 1;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 5vw, 90px);
+  align-items: start;
+  padding-bottom: clamp(28px, 5vh, 56px);
+}
+.hero-copy { min-width: 0; }
+
+/* ── the name, pegged up letter by letter ─────────────────── */
+.hero-name { display: flex; flex-direction: column; font-weight: inherit; }
+.nb { display: flex; gap: calc(var(--tile) * 0.11); align-items: flex-start; }
+.nb-card {
+  --swing: 0deg;
+  position: relative; flex: none;
+  width: var(--tile);
+  transform: rotate(var(--swing)); transform-origin: 50% 0;
+  will-change: transform;
+}
+.nb-drop { display: block; position: relative; animation: pegdrop 1s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(0.15s + var(--i) * 0.07s); }
+@keyframes pegdrop { 0% { transform: translateY(-160%) rotate(-8deg); opacity: 0; } 40% { opacity: 1; } 100% { transform: none; } }
+.nb-paper {
+  display: grid; place-items: center;
+  height: calc(var(--tile) * 1.42);
+  margin-top: 8px; padding-top: calc(var(--tile) * 0.16);
+  background: #fbf8f2; color: var(--ink);
+  font-weight: 900; font-variation-settings: 'wdth' 64;
+  font-size: calc(var(--tile) * 1.12); line-height: 1;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 14px 22px -12px rgba(18, 24, 33, 0.38);
+  transition: background-color 0.35s, color 0.35s;
+}
+.nb-card:hover .nb-paper { background: var(--prussian); color: #fbf8f2; }
+html[data-room='dark'] .nb-paper { background: #e9e3d8; color: #121821; }
+.peg-sm {
+  --pw: calc(var(--tile) * 0.07 + 3px); --ph: calc(var(--tile) * 0.22 + 6px);
+  width: var(--pw); height: var(--ph); margin-left: calc(var(--pw) / -2); top: -4px;
+}
+.peg-sm i { top: 35%; height: 55%; }
+.peg-sm::before { top: 22%; height: 3px; }
+
+.hero-last {
+  display: block; align-self: flex-start;
+  margin: -0.12em 0 0 0.35em;
+  font-family: var(--f-serif); font-style: italic; font-weight: 400;
+  font-size: clamp(80px, 14vw, 230px); line-height: 0.95; letter-spacing: -0.02em;
+  color: var(--accent);
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 1.2s 0.9s var(--ease-out), transform 1.4s 0.9s var(--ease-out);
+}
+.hero.in .hero-last { opacity: 1; transform: none; }
+
+.hero-lede {
+  display: grid; gap: 8px; margin-top: clamp(4px, 1vh, 14px);
+  font-size: clamp(19px, 1.7vw, 26px); line-height: 1.3; max-width: 30ch;
+  opacity: 0; transform: translateY(16px); transition: opacity 1s 1.15s, transform 1.2s 1.15s var(--ease-out);
+}
+.hero-lede .mono { color: var(--accent); }
+.hero-actions {
+  margin-top: clamp(20px, 3.4vh, 32px); display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px;
+  opacity: 0; transform: translateY(16px); transition: opacity 1s 1.3s, transform 1.2s 1.3s var(--ease-out);
+}
+.hero.in .hero-lede, .hero.in .hero-actions { opacity: 1; transform: none; }
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 14px 22px; border-radius: 99px; background: var(--accent); color: var(--accent-ink);
+  font-weight: 600; font-size: 15px;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s;
+}
+.hero-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px var(--accent); }
+.hero-btn span { transition: transform 0.4s var(--ease-out); }
+.hero-btn:hover span { transform: translateY(3px); }
+.hero-now { color: var(--fg-dim); font-size: 15px; }
+.hero-now b { color: var(--fg); font-weight: 600; }
+
+/* ── the hanging portrait ─────────────────────────────────── */
+.hero-print {
+  --swing: 2deg;
+  position: relative;
+  width: min(29vw, 400px, calc((100svh - var(--wire-y) - 170px) * 0.74));
+  min-width: 220px;
+  margin-right: clamp(0px, 3vw, 48px);
+  transform: rotate(var(--swing)); transform-origin: 50% 0;
+  will-change: transform;
+}
+.hero-print .peg { top: -16px; }
+.hp-paper {
+  background: #fbf8f2; padding: 12px 12px 0;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.03), 0 28px 50px -18px rgba(18, 24, 33, 0.45);
+}
+html[data-room='dark'] .hp-paper { background: #e9e3d8; }
+.hp-img {
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #e6ddcf;
+  animation: develop 3.6s var(--ease-out) 0.5s both;
+}
+@keyframes develop {
+  0% { filter: brightness(2.6) contrast(0.25) saturate(0); }
+  45% { filter: brightness(1.35) contrast(0.7) saturate(0.4); }
+  100% { filter: none; }
+}
+.hp-cap { padding: 10px 4px 14px; }
+.hp-cap .hand { font-size: 24px; color: #1d4e9e; }
+
+/* ── ticker ──────────────────────────────────────────────── */
+.hero-ticker {
+  position: relative; z-index: 2;
+  margin: 0 calc(-1 * var(--gutter));
+  border-top: 1px solid var(--line);
+  overflow: hidden; white-space: nowrap; color: var(--fg-dim);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+.ticker-track { display: inline-flex; padding: 14px 0; animation: tick 50s linear infinite; }
+.ticker-track span { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; }
+.ticker-track b { color: var(--pop); font-weight: 400; }
+.hero-ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── phones / tablets ────────────────────────────────────── */
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .hero-print { order: 2; justify-self: center; width: min(60vw, 300px); min-width: 0; margin: 8px 0 0; }
+  .hero-last { margin-left: 0.2em; }
+}
+
+/* ── swarm intro ─────────────────────────────────────────── */
+.hero.swarming .nb-drop { animation: none; }
+.hero.swarming .hero-last, .hero.swarming .hero-lede, .hero.swarming .hero-actions { transition: none; opacity: 1; transform: none; }
+.hero.swarming .hp-img { animation: none; }
+.hero-lede > span:last-child { display: block; }

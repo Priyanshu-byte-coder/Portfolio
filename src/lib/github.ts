@@ -35,7 +35,7 @@ export async function fetchGithubContext(): Promise<string> {
       lines.push('Recent public repositories (sorted by last updated):');
       for (const r of repos) {
         const lang = r.language ? ` [${r.language}]` : '';
-        const desc = r.description ? ` — ${r.description}` : '';
+        const desc = r.description ? ` ${r.description}` : '';
         const updated = new Date(r.updated_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
         lines.push(`- ${r.name}${lang}${desc} (updated ${updated})`);
       }

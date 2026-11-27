@@ -1,0 +1,88 @@
+.roll { background: var(--bg-2); }
+.roll-pin {
+  position: relative; height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 84px 0 28px;
+}
+.roll-head {
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 24px;
+  padding: 0 var(--gutter); margin-bottom: clamp(18px, 3.4vh, 36px);
+}
+.roll-head .sec-num { grid-column: 1 / -1; }
+.roll-head .sec-title { font-size: clamp(46px, 7.2vw, 112px); }
+.roll-hint { color: var(--fg-faint); font-size: 11px; text-align: right; }
+
+.roll-track {
+  --fh: min(46vh, 470px);
+  display: flex; align-items: stretch; gap: 0;
+  width: max-content;
+  padding: 0 var(--gutter);
+  will-change: transform;
+}
+
+/* a frame of black film: sprockets top + bottom, photo window, caption on the rebate */
+.rf {
+  --p: 0;
+  position: relative; flex: none;
+  width: calc(var(--fh) * 1.6 + 36px);
+  display: grid; grid-template-rows: 30px var(--fh) auto;
+  padding: 0 18px 18px;
+  background: var(--film); color: #ece6da;
+  background-image:
+    radial-gradient(ellipse 5px 7px at 50% 50%, var(--bg-2) 95%, transparent 100%),
+    radial-gradient(ellipse 5px 7px at 50% 50%, var(--bg-2) 95%, transparent 100%);
+  background-size: 26px 30px, 26px 30px;
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 100%;
+}
+.rf + .rf { border-left: 2px solid #050607; }
+.rf:first-child { border-radius: 4px 0 0 4px; }
+.rf-edge { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--marigold); padding: 0 6px; }
+.rf-win { position: relative; overflow: hidden; border-radius: 3px; background: #1a1d22; }
+.rf-win img, .rf-win canvas {
+  width: 100%; height: 100%; object-fit: cover; object-position: top center;
+  transition: transform 1.2s var(--ease-out);
+}
+/* frames away from the gate sit in shadow; the one at the gate is lit (opacity only: stays on the compositor) */
+.rf-win::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: #0e1013; opacity: calc((1 - var(--p)) * 0.62);
+}
+.rf { transform: scale(calc(0.94 + var(--p) * 0.06)); transform-origin: 50% 50%; }
+.rf:hover .rf-win img, .rf:hover .rf-win canvas { transform: scale(1.04); }
+.rf-cap {
+  display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: baseline;
+  padding: 16px 6px 12px;
+}
+.rf-n { grid-row: 1 / 3; color: var(--marigold); font-size: 11px; }
+.rf-title {
+  font-weight: 800; font-variation-settings: 'wdth' 70; text-transform: uppercase;
+  font-size: clamp(24px, 2.2vw, 34px); line-height: 0.95; letter-spacing: -0.01em;
+}
+.rf-sub { grid-column: 2; font-size: 14px; color: rgba(236, 230, 218, 0.66); }
+.rf-tag { grid-column: 2; margin-top: 8px; font-size: 11px; color: #9fc0ee; }
+
+.rf-end {
+  flex: none; width: min(46vw, 520px); display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  padding-left: clamp(30px, 5vw, 80px);
+}
+.rf-end .hand { font-size: 40px; }
+.rf-end-t {
+  font-weight: 800; font-variation-settings: 'wdth' 66; text-transform: uppercase;
+  font-size: clamp(36px, 4.4vw, 66px); line-height: 0.95;
+}
+.rf-end-t span { display: inline-block; color: var(--accent); transition: transform 0.5s var(--ease-out); }
+.rf-end:hover .rf-end-t span { transform: translateX(12px); }
+
+@media (max-width: 760px) {
+  .roll-head { grid-template-columns: 1fr; }
+  .roll-hint { text-align: left; }
+  .roll-track { --fh: min(40vh, 56vw); }
+  .rf { width: 86vw; grid-template-rows: 28px auto auto; }
+  .rf-win { aspect-ratio: 16 / 10; height: auto; }
+  .rf-end { width: 70vw; }
+}
+
+.rf-stack { grid-column: 2; display: flex; gap: 12px; margin-top: 10px; color: rgba(236, 230, 218, 0.55); }
+.rf:hover .rf-stack { color: #ece6da; }
+.rf-stack:empty { display: none; }

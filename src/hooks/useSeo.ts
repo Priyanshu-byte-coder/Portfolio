@@ -1,14 +1,14 @@
 import { useEffect } from 'react';
 
 const SITE = 'https://priyanshudoshi.netlify.app';
-const DEFAULT_TITLE = 'Priyanshu Doshi — AI & Machine Learning Engineer';
+const DEFAULT_TITLE = 'Priyanshu Doshi · AI & Machine Learning Engineer';
 const DEFAULT_DESC =
   'Priyanshu Doshi is an AI/ML Engineer and IEEE-published researcher building industrial computer vision, edge AI, voice agents, and open-source developer tools. Creator of contextrot and founder of devtrack.';
 
 interface SeoOptions {
   title?: string;
   description?: string;
-  /** path beginning with "/" — becomes the canonical + og:url */
+  /** path beginning with "/" becomes the canonical + og:url */
   path?: string;
   /** optional JSON-LD object(s) injected for this route, replacing the last route-level graph */
   jsonLd?: object | object[];
